@@ -1,0 +1,15 @@
+services:
+  linux:
+    image: qemux/qemu:latest
+    container_name: linux-vm
+    environment:
+      BOOT: "ubuntu"
+      RAM_SIZE: "4G"
+      CPU_CORES: "4"
+      DISK_SIZE: "40G"
+    devices:
+      - /dev/kvm
+    ports:
+      - 8006:8006
+    restart: unless-stopped
+    stop_grace_period: 2m
